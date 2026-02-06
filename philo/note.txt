@@ -1,0 +1,46 @@
+reset le chrono quand le philo a les 2 fork et pas seulement quand il a manger
+par contre peut mourrir a n'importe quel moment
+le conteur tourne en permanance
+
+toute valeur lu et partager doit etre proteger par un mutex meme si c'est juste pour lire la valeur
+creer plein de petite fonction mais organiser pour eviter que cela plant. meme si la fonction fait qu'un tout petit truc
+
+
+
+
+42 utilise les mutex base niveau pour mieux comprendre
+
+chercker avec : -fsanitize=thread
+autre flag : address,leak,undefined
+
+
+
+
+
+- outil cle : gettimeofday = mesure le temps jusqu'a la micro second
+stocker la donner en long long (64 bits) (parce que un entier de 32bits = 24 jours)
+
+- usleep : stop au moins le temps demander mais lance peut etre plutard que voulu
+
+
+- peut pas faire confiance a usleep et on peut pas regarder en permanance
+quand il reste plus de 2 ml second faire des tout
+
+
+TOUJOURS TOUT METTRE EN MILI SECOND pour eviter les erreurs de calcul
+
+
+idee fonction:
+
+- init_data;
+- init_philo;
+- init_mutex;
+- safe_mutex_lock;
+- safe_mutex_unlock;
+
+
+
+
+
+
+
