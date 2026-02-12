@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 23:18:19 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/06 05:36:29 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/11 23:27:59 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,41 +16,48 @@
 #include <string.h>
 #include <limits.h>
 #include <pthread.h>
+#include <stdbool.h>
 #include <sys/time.h>
 
 // 	_Atomic	int		nb_meals; atomic = tout le monde peut la voir
 //enumeration
 typedef enum e_status
 {
-	IS_EATING,
-	IS_DEAD,
+	IS_INIT,
 	IS_THINKING,
-	IS_SLEEPING
+	IS_EATING,
+	IS_SLEEPING,
+	IS_DEAD
 }			t_status;
 
 typedef struct s_data	t_data;
 
 typedef struct s_philo
 {
-	int				id;
-	pthread_t		thread;
-	pthread_mutex_t left;
-	pthread_mutex_t right;
+	int				id; // fait
+	pthread_t		thread; // fait
+	pthread_mutex_t *left; // fait
+	pthread_mutex_t *right; // fait
 	int				nb_meals;
 	int				time_last_eat;
+	t_status		status;
+	t_data			*data;
 }					t_philo;
 
 typedef struct s_data
 {
-	int				nb_philo;
-	int				time_to_die;
-	int				time_to_eat;
-	int				time_to_sleep;
-	int				nb_must_eat;
-	pthread_t		monitor;
-	pthread_mutex_t	*forks;
-	pthread_mutex_t	print_mutex;
-	t_philo			*philosophers;
+	bool			stop_sumulation;
+	int				nb_philo; // fait
+	int				time_to_die; // fait
+	int				time_to_eat; // fait
+	int				time_to_sleep; // fait
+	int				nb_must_eat; // fait
+	long			start_time;
+	pthread_t		monitor; // fait mais pas tester
+	pthread_mutex_t	*status_mutex; // fait mais pas tester
+	pthread_mutex_t	*forks; // fait
+	pthread_mutex_t	*print_mutex; // fait mais pas tester
+	t_philo			*philos;
 }					t_data;
 
 
@@ -63,3 +70,11 @@ void			*thread_routine(void *philosopher);
 void			philo_sleep_and_think(t_data *data);
 void			philo_eat(t_data *data, t_philo philo);
 void			philo_fork(t_data *data, t_philo philo);
+void			philo_get_dead(t_data *data, pthread_t *master);
+
+
+void			set_sleeping(t_data *data, int i);
+void			set_eating(t_data *data, int i);
+void			set_thinking(t_data *data, int i);
+void			set_dead(t_data *data, int i);
+

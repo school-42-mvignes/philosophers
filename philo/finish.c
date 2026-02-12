@@ -1,50 +1,69 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   free.c                                             :+:      :+:    :+:   */
+/*   finish.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 03:28:26 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/06 03:37:54 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/11 21:52:30 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void	delete_forks(t_data *data)
+static void	delete_forks(t_data *data)
 {
 	int	i;
 
 	i = 0;
 	while (i < data->nb_philo)
 	{
-		// detruire tout le tableau
+		pthread_mutex_destroy(&data->forks[i]);
 		i++;
 	}
 	free(data->forks);
 }
 
-void	delete_philo(t_data *data)
+static void	delete_mutex(t_data *data)
 {
-	int i;
-
-	i = 0;
-	while (i < data->nb_philo)
+	if (data->print_mutex)
 	{
-		// detruire tout le tableau
-		i++;
+		pthread_mutex_destroy(data->print_mutex);
+		free(data->print_mutex);
+	}
+	if (data->status_mutex)
+	{
+		pthread_mutex_destroy(data->status_mutex);
+		free(data->status_mutex);
+	}
+}
+
+static void	delete_philo(t_data *data)
+{
+	if (data->philos)
+	{
+		free(data->philos);
+		data->philos = NULL;
 	}
 }
 
 void	close_all(t_data *data)
 {
+	int	i;
+
+	i = 0;
 	if (data->monitor)
-		// delete
-	if (&data->print_mutex)
-		// delet
+		pthread_join(data->monitor, NULL);
+	while (i < data->nb_philo)
+	{
+		pthread_join(data->philos[i].thread, NULL);
+		i++;
+	}
 	if (data->forks)
 		delete_forks(data);
-	if (data->philosophers)
+	delete_mutex(data);
+	if (data->philos)
 		delete_philo(data);
 }
+

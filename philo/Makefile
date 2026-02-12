@@ -6,7 +6,7 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/03 23:18:17 by mvignes           #+#    #+#              #
-#    Updated: 2026/02/06 05:37:31 by mvignes          ###   ########.fr        #
+#    Updated: 2026/02/11 17:08:37 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,7 +21,7 @@
 
 NAME		= philo
 CC			= gcc
-CFLAGS		= -Wall -Wextra -g3
+CFLAGS		= -Wall -Wextra #-Werror
 RM			= rm -f
 
 MAKEFLAGS	+= --no-print-directory
@@ -41,8 +41,9 @@ OBJS_DIR	= .objects
 SRCS 		= main.c\
 			utils.c\
 			init.c\
-			free.c\
+			finish.c\
 			action.c\
+			status.c\
 
 
 OBJS 		= $(patsubst %.c,$(OBJS_DIR)/%.o,$(SRCS))
