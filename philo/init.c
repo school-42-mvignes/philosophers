@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 05:38:27 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/11 17:03:40 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/13 15:54:40 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,22 +21,23 @@ int	init_philo(t_data *data)
 	i = 0;
 	while (i < data->nb_philo)
 	{
-		printf("\n\ni = %d\n", i); // sup
+		// printf("\n\ni = %d\n", i); // sup
 		data->philos[i].id = i + 1;
 		data->philos[i].left = &data->forks[i % data->nb_philo];
 		data->philos[i].right = &data->forks[(i + 1) % (data->nb_philo)];
 		data->philos[i].status = IS_INIT;
 		data->philos[i].data = data;
-		printf("status = %d\n", data->philos->status);
-		printf("fork left = %d, fork right = %d\n", i % data->nb_philo, (i + 1) % (data->nb_philo)); // sup
+		data->philos[i].time_last_eat = get_time();
+		// printf("status = %d\n", data->philos->status);
+		// printf("fork left = %d, fork right = %d\n", i % data->nb_philo, (i + 1) % (data->nb_philo)); // sup
 		ret = pthread_create(&data->philos[i].thread, NULL, thread_routine, &data->philos[i]);
 		if (ret)
 		{
 			printf("ERREUR CREATE PTHREAD\n"); // sup
 			return (1);
 		}
-		printf("id philo = %u\n", &data->philos[i].thread); // sup
-		usleep(500);
+		// printf("id philo = %u\n", &data->philos[i].thread); // sup
+		// usleep(500);
 		i++;
 	}
 	return (0);
@@ -64,7 +65,7 @@ int	init_forks(t_data *data)
 	return (0);
 }
 
-void	init_data(t_data *data, char *av[])
+int	init_data(t_data *data, char *av[])
 {
 	int	ret;
 
@@ -80,21 +81,16 @@ void	init_data(t_data *data, char *av[])
 		data->nb_must_eat = -1;
 
 	data->stop_sumulation = true;
+	data->start_time = get_time();
 	// gerer mutex print et monitor ?
 	if (init_forks(data))
-	{
-		printf("JESUISLA\n");
-		return (1); // faire une fonction qui detruit tout
-	}
+		return (1);
 	if (init_philo(data))
-	{
-		printf("JESUISLA\n");
-		return (1); // faire une fonction qui detruit tout
-	}
-	ret = pthread_create(&data->monitor, NULL, philo_get_dead, data);
+		return (1);
+
+	// cette partie n'est pas bien faite, fait mourir direct, a revoir
+	// ret = pthread_create(&data->monitor, NULL, philo_get_dead, data);
 	if (ret)
-	{
-		printf("ERREUR CREATE PTHREAD\n"); // sup
-		return (1); // faire une fonction qui detruit tout
-	}
+		return (1);
+	return (0);
 }

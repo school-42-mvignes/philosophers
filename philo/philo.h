@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 23:18:19 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/11 23:27:59 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/13 15:26:00 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,8 @@ typedef struct s_philo
 	pthread_mutex_t *right; // fait
 	int				nb_meals;
 	int				time_last_eat;
-	t_status		status;
-	t_data			*data;
+	t_status		status; // fait
+	t_data			*data; // fait
 }					t_philo;
 
 typedef struct s_data
@@ -62,16 +62,18 @@ typedef struct s_data
 
 
 int				main(int ac, char *av[]);
-void			init_data(t_data *data, char *av[]);
+int				init_data(t_data *data, char *av[]);
 void			error_format(void);
 int				ft_atoi_safe(const char *str, int *res);
 int				check_data(char *av);
 void			*thread_routine(void *philosopher);
-void			philo_sleep_and_think(t_data *data);
-void			philo_eat(t_data *data, t_philo philo);
-void			philo_fork(t_data *data, t_philo philo);
+void			philo_sleep_and_think(t_data *data, t_philo *philo);
+void			philo_eat(t_data *data, t_philo *philo);
+// void			philo_fork(t_data *data, t_philo *philo);
 void			philo_get_dead(t_data *data, pthread_t *master);
 
+void	close_all(t_data *data);
+void	set_fork(t_data *data, int id, bool i);
 
 void			set_sleeping(t_data *data, int i);
 void			set_eating(t_data *data, int i);

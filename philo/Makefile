@@ -6,7 +6,7 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/03 23:18:17 by mvignes           #+#    #+#              #
-#    Updated: 2026/02/11 17:08:37 by mvignes          ###   ########.fr        #
+#    Updated: 2026/02/13 14:00:09 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,7 +21,7 @@
 
 NAME		= philo
 CC			= gcc
-CFLAGS		= -Wall -Wextra #-Werror
+CFLAGS		= -Wall -Wextra -g #-Werror
 RM			= rm -f
 
 MAKEFLAGS	+= --no-print-directory
