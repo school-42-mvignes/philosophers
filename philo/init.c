@@ -6,13 +6,13 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 05:38:27 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/14 17:53:17 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/14 21:50:21 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-int	init_philo(t_data *data)
+int	init_philo(t_data *data) // 1
 {
 	int	i;
 	int	ret;
@@ -38,14 +38,14 @@ int	init_philo(t_data *data)
 		}
 		// printf("id philo = %u\n", &data->philos[i].thread); // sup
 		// usleep(5000);
-		if (data->philos[i].id % 2 == 0)
-			usleep(1000);
+		// if (data->philos[i].id % 2 == 0)
+		// 	usleep(1000);
 		i++;
 	}
 	return (0);
 }
 
-int	init_forks(t_data *data)
+int	init_forks(t_data *data) // 2
 {
 	int	i;
 
@@ -54,6 +54,9 @@ int	init_forks(t_data *data)
 		return (1);
 	data->status_mutex = malloc(sizeof(pthread_mutex_t));
 	if (!&data->status_mutex)
+		return (1);
+	data->status_dead_mutex = malloc(sizeof(pthread_mutex_t));
+	if (!&data->status_dead_mutex)
 		return (1);
 	data->set_time_mutex = malloc(sizeof(pthread_mutex_t));
 	if (!&data->set_time_mutex)
@@ -85,7 +88,7 @@ int	init_forks(t_data *data)
 	}
 } */
 
-int	init_data(t_data *data, char *av[])
+int	init_data(t_data *data, char *av[]) // 3
 {
 	int	ret;
 

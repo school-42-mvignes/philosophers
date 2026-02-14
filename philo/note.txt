@@ -39,3 +39,9 @@ idee fonction:
 - safe_mutex_unlock;
 
 
+prochaine etape :
+
+- gerer qu'ils prennent pas les fork en meme temps
+- faire son propre usleep
+- verifier que le msg dead soit bien le dernier (test ./philo 4 40 200 200 5)
+

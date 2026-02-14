@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 05:35:00 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/14 18:27:01 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/14 22:04:20 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,10 @@ void	check_all_eat(t_data *data)
 	i = 0;
 	while (i < data->nb_philo)
 	{
-		pthread_mutex_lock(data->status_mutex);
+		pthread_mutex_lock(data->set_time_mutex);
 		if (data->philos[i].nb_meals >= data->nb_must_eat)
 			finished++;
-		pthread_mutex_unlock(data->status_mutex);
+		pthread_mutex_unlock(data->set_time_mutex);
 		i++;
 	}
 	if (finished == data->nb_philo)
@@ -46,9 +46,9 @@ bool	set_continue(t_data *data)
 	bool	result;
 
 	check_all_eat(data);
-	pthread_mutex_lock(data->set_time_mutex);
+	pthread_mutex_lock(data->status_mutex);
 	result = data->stop_sumulation;
-	pthread_mutex_unlock(data->set_time_mutex);
+	pthread_mutex_unlock(data->status_mutex);
 	return (result);
 }
 
@@ -77,9 +77,9 @@ void	*philo_get_dead(void *arg)
 		// time = get_time();
 		if (get_time() > (data->philos[i].time_last_eat + data->time_to_die))
 		{
-			printf("\n\n\nstatus is dead ? = %d\n", data->philos[i].status);
-			printf("dans philo get dead : philo %d, last eat = %ld, get time = %ld, time to die = %ld\n",
-				data->philos[i].id, data->philos[i].time_last_eat, get_time(), data->time_to_die);
+			// printf("\n\n\nstatus is dead ? = %d\n", data->philos[i].status);
+			// printf("dans philo get dead : philo %d, last eat = %ld, get time = %ld, time to die = %ld\n",
+			// 	data->philos[i].id, data->philos[i].time_last_eat, get_time(), data->time_to_die);
 			set_dead(data, i);
 		}
 		pthread_mutex_unlock(data->set_time_mutex);
@@ -146,18 +146,18 @@ void	philo_sleep_and_think(t_data *data, t_philo *philo)
 	set_sleeping(data, philo->id - 1);
 	usleep(data->time_to_sleep * 1000);
 	// if (check_finish_round(data))
-	// 	set_thinking(data, philo->id - 1);
+	set_thinking(data, philo->id - 1);
 }
 
 int	is_dead(t_data *data, int i)
 {
-	pthread_mutex_lock(data->status_mutex);
+	pthread_mutex_lock(data->status_dead_mutex);
 	if (data->philos[i].status == IS_DEAD)
 	{
-		pthread_mutex_unlock(data->status_mutex);
+		pthread_mutex_unlock(data->status_dead_mutex);
 		return (1);
 	}
-	pthread_mutex_unlock(data->status_mutex);
+	pthread_mutex_unlock(data->status_dead_mutex);
 	return (0);	
 }
 
@@ -174,9 +174,9 @@ void	*thread_routine(void *philosopher)
 		pthread_mutex_unlock(philo->left);
 		return (NULL);
 	}
-	while (philo->data->stop_sumulation == true)
+	while (set_continue(philo->data)) // philo->data->stop_sumulation == true
 	{
-		printf("\n\nje suis le philo numero %d, nb_meals = %d\n", philo->id, philo->nb_meals);
+		// printf("\n\nje suis le philo numero %d, nb_meals = %d\n", philo->id, philo->nb_meals);
 		if (is_dead(philo->data, philo->id))
 			break;
 		philo_eat(philo->data, philo);

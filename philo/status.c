@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 16:29:48 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/14 15:24:25 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/14 20:52:41 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,9 @@ void	set_dead(t_data *data, int id)
 
 void	set_thinking(t_data *data, int id)
 {
+	pthread_mutex_lock(data->status_mutex);
 	data->philos[id - 1].status = IS_THINKING;
+	pthread_mutex_unlock(data->status_mutex);
 	pthread_mutex_lock(data->print_mutex);
 	printf("%ld %d thinking\n", get_time() - data->start_time,
 		data->philos[id].id);
@@ -35,7 +37,9 @@ void	set_thinking(t_data *data, int id)
 
 void	set_eating(t_data *data, int id)
 {
+	pthread_mutex_lock(data->status_mutex);
 	data->philos[id].status = IS_EATING;
+	pthread_mutex_unlock(data->status_mutex);
 	data->philos[id].nb_meals++;
 	pthread_mutex_lock(data->print_mutex);
 	printf("%ld %d eating\n", get_time() - data->start_time,
@@ -45,7 +49,9 @@ void	set_eating(t_data *data, int id)
 
 void	set_sleeping(t_data *data, int id)
 {
+	pthread_mutex_lock(data->status_mutex);
 	data->philos[id].status = IS_SLEEPING;
+	pthread_mutex_unlock(data->status_mutex);
 	pthread_mutex_lock(data->print_mutex);
 	printf("%ld %d sleeping\n", get_time() - data->start_time,
 		data->philos[id].id);

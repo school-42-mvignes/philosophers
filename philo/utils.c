@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 05:14:50 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/06 05:33:57 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/14 21:36:54 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,14 @@ static int	parse_number(const char *str, int i, int sign, int *res)
 		digit = str[i] - '0';
 		if (sign == 1)
 		{
-			if (result > INT_MAX / 10
-				|| (result == INT_MAX / 10 && digit > INT_MAX % 10))
+			if (result > INT_MAX / 10 || (result == INT_MAX / 10
+					&& digit > INT_MAX % 10))
 				return (-1);
 		}
 		else
 		{
-			if (result > -(INT_MIN / 10)
-				|| (result == -(INT_MIN / 10) && digit > -(INT_MIN % 10)))
+			if (result > -(INT_MIN / 10) || (result == -(INT_MIN / 10)
+					&& digit > -(INT_MIN % 10)))
 				return (-1);
 		}
 		result = result * 10 + digit;
@@ -61,7 +61,7 @@ int	ft_atoi_safe(const char *str, int *res)
 void	error_format(void)
 {
 	write(2, "Error : There is a problem with the arguments given\n", 52);
-	exit (1);
+	exit(1);
 }
 
 int	check_data(char *av)
@@ -88,6 +88,19 @@ int	check_data(char *av)
 		error_format();
 	}
 	return (res);
+}
+
+void	smart_usleep(t_data *data, long time)
+{
+	long	start;
+
+	start = get_time();
+	while (!set_continue(data))
+	{
+		if (get_time() - start >= time)
+			break ;
+		usleep(500);
+	}
 }
 
 /* int	main(int ac, char *av[])

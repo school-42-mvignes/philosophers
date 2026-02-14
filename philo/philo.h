@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 23:18:19 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/14 18:24:17 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/14 21:56:16 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,15 +46,16 @@ typedef struct s_philo
 
 typedef struct s_data
 {
-	bool			stop_sumulation;
+	bool			stop_sumulation; // fait
 	int				nb_philo; // fait
 	long			time_to_die; // fait
 	long			time_to_eat; // fait
 	long			time_to_sleep; // fait
 	int				nb_must_eat; // fait
 	long			start_time; // fait
-	pthread_t		monitor; // fait mais pas tester // marche pas bien
+	pthread_t		monitor; // fait
 	pthread_mutex_t	*status_mutex; // fait
+	pthread_mutex_t	*status_dead_mutex; // fait
 	pthread_mutex_t	*set_time_mutex; // fait
 	pthread_mutex_t	*check_round_mutex; // fait
 	pthread_mutex_t	*forks; // fait
@@ -77,6 +78,7 @@ void			*philo_get_dead(void *arg);
 long	get_time(void);
 void	close_all(t_data *data);
 void	set_fork(t_data *data, int id, bool i);
+void	smart_usleep(t_data *data, long time);
 
 void			set_sleeping(t_data *data, int i);
 void			set_eating(t_data *data, int i);
