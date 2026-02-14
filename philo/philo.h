@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 23:18:19 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/13 15:26:00 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/14 18:24:17 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,8 @@ typedef struct s_philo
 	pthread_t		thread; // fait
 	pthread_mutex_t *left; // fait
 	pthread_mutex_t *right; // fait
-	int				nb_meals;
-	int				time_last_eat;
+	int				nb_meals; // fait
+	long			time_last_eat; // fait
 	t_status		status; // fait
 	t_data			*data; // fait
 }					t_philo;
@@ -48,15 +48,17 @@ typedef struct s_data
 {
 	bool			stop_sumulation;
 	int				nb_philo; // fait
-	int				time_to_die; // fait
-	int				time_to_eat; // fait
-	int				time_to_sleep; // fait
+	long			time_to_die; // fait
+	long			time_to_eat; // fait
+	long			time_to_sleep; // fait
 	int				nb_must_eat; // fait
-	long			start_time;
-	pthread_t		monitor; // fait mais pas tester
-	pthread_mutex_t	*status_mutex; // fait mais pas tester
+	long			start_time; // fait
+	pthread_t		monitor; // fait mais pas tester // marche pas bien
+	pthread_mutex_t	*status_mutex; // fait
+	pthread_mutex_t	*set_time_mutex; // fait
+	pthread_mutex_t	*check_round_mutex; // fait
 	pthread_mutex_t	*forks; // fait
-	pthread_mutex_t	*print_mutex; // fait mais pas tester
+	pthread_mutex_t	*print_mutex; // fait
 	t_philo			*philos;
 }					t_data;
 
@@ -70,8 +72,9 @@ void			*thread_routine(void *philosopher);
 void			philo_sleep_and_think(t_data *data, t_philo *philo);
 void			philo_eat(t_data *data, t_philo *philo);
 // void			philo_fork(t_data *data, t_philo *philo);
-void			philo_get_dead(t_data *data, pthread_t *master);
+void			*philo_get_dead(void *arg);
 
+long	get_time(void);
 void	close_all(t_data *data);
 void	set_fork(t_data *data, int id, bool i);
 

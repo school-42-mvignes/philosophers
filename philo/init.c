@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 05:38:27 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/13 15:54:40 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/14 17:53:17 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,9 @@ int	init_philo(t_data *data)
 			return (1);
 		}
 		// printf("id philo = %u\n", &data->philos[i].thread); // sup
-		// usleep(500);
+		// usleep(5000);
+		if (data->philos[i].id % 2 == 0)
+			usleep(1000);
 		i++;
 	}
 	return (0);
@@ -53,6 +55,12 @@ int	init_forks(t_data *data)
 	data->status_mutex = malloc(sizeof(pthread_mutex_t));
 	if (!&data->status_mutex)
 		return (1);
+	data->set_time_mutex = malloc(sizeof(pthread_mutex_t));
+	if (!&data->set_time_mutex)
+		return (1);
+	data->check_round_mutex = malloc(sizeof(pthread_mutex_t));
+	if (!&data->check_round_mutex)
+		return (1);
 	data->forks = malloc(sizeof(pthread_mutex_t) * (data->nb_philo));
 	i = 0;
 	while (i < data->nb_philo)
@@ -64,6 +72,18 @@ int	init_forks(t_data *data)
 	}
 	return (0);
 }
+
+/* void	philo1(t_data *data)
+{
+	if (philo->data->nb_philo == 1)
+	{
+		pthread_mutex_lock(philo->left);
+		set_fork(philo->data, 0, true);
+		usleep(philo->data->time_to_die * 1000);
+		pthread_mutex_unlock(philo->left);
+		return (NULL);
+	}
+} */
 
 int	init_data(t_data *data, char *av[])
 {
@@ -89,7 +109,7 @@ int	init_data(t_data *data, char *av[])
 		return (1);
 
 	// cette partie n'est pas bien faite, fait mourir direct, a revoir
-	// ret = pthread_create(&data->monitor, NULL, philo_get_dead, data);
+	ret = pthread_create(&data->monitor, NULL, philo_get_dead, data);
 	if (ret)
 		return (1);
 	return (0);

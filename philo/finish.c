@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 03:28:26 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/11 21:52:30 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/14 18:28:27 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,16 @@ static void	delete_mutex(t_data *data)
 	{
 		pthread_mutex_destroy(data->status_mutex);
 		free(data->status_mutex);
+	}
+	if (data->set_time_mutex)
+	{
+		pthread_mutex_destroy(data->set_time_mutex);
+		free(data->set_time_mutex);
+	}
+	if (data->check_round_mutex)
+	{
+		pthread_mutex_destroy(data->check_round_mutex);
+		free(data->check_round_mutex);
 	}
 }
 
