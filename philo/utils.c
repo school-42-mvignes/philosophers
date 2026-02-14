@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 05:14:50 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/14 21:36:54 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/14 23:37:54 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ int	check_data(char *av)
 	return (res);
 }
 
-void	smart_usleep(t_data *data, long time)
+/* void	smart_usleep(t_data *data, long time)
 {
 	long	start;
 
@@ -101,7 +101,7 @@ void	smart_usleep(t_data *data, long time)
 			break ;
 		usleep(500);
 	}
-}
+} */
 
 /* int	main(int ac, char *av[])
 {

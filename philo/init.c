@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 05:38:27 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/14 21:50:21 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/14 23:32:24 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int	init_philo(t_data *data) // 1
 		// printf("id philo = %u\n", &data->philos[i].thread); // sup
 		// usleep(5000);
 		// if (data->philos[i].id % 2 == 0)
-		// 	usleep(1000);
+			// usleep(500);
 		i++;
 	}
 	return (0);
@@ -75,18 +75,6 @@ int	init_forks(t_data *data) // 2
 	}
 	return (0);
 }
-
-/* void	philo1(t_data *data)
-{
-	if (philo->data->nb_philo == 1)
-	{
-		pthread_mutex_lock(philo->left);
-		set_fork(philo->data, 0, true);
-		usleep(philo->data->time_to_die * 1000);
-		pthread_mutex_unlock(philo->left);
-		return (NULL);
-	}
-} */
 
 int	init_data(t_data *data, char *av[]) // 3
 {

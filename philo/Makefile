@@ -6,7 +6,7 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/03 23:18:17 by mvignes           #+#    #+#              #
-#    Updated: 2026/02/13 14:00:09 by mvignes          ###   ########.fr        #
+#    Updated: 2026/02/14 22:39:59 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -44,6 +44,7 @@ SRCS 		= main.c\
 			finish.c\
 			action.c\
 			status.c\
+			monitor_and_time.c\
 
 
 OBJS 		= $(patsubst %.c,$(OBJS_DIR)/%.o,$(SRCS))

@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 23:18:19 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/14 21:56:16 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/14 23:39:28 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,25 +63,38 @@ typedef struct s_data
 	t_philo			*philos;
 }					t_data;
 
-
+// main/init
 int				main(int ac, char *av[]);
 int				init_data(t_data *data, char *av[]);
-void			error_format(void);
-int				ft_atoi_safe(const char *str, int *res);
-int				check_data(char *av);
+int				init_forks(t_data *data);
+int				init_philo(t_data *data);
+
+// action
 void			*thread_routine(void *philosopher);
-void			philo_sleep_and_think(t_data *data, t_philo *philo);
-void			philo_eat(t_data *data, t_philo *philo);
-// void			philo_fork(t_data *data, t_philo *philo);
 void			*philo_get_dead(void *arg);
 
-long	get_time(void);
-void	close_all(t_data *data);
-void	set_fork(t_data *data, int id, bool i);
-void	smart_usleep(t_data *data, long time);
+// finish
+void			close_all(t_data *data);
 
+// monitor and time
+long			get_time(void);\
+bool			set_continue(t_data *data);
+int				is_dead(t_data *data, int i);
+
+// status
+void			set_fork(t_data *data, int id, bool i);
 void			set_sleeping(t_data *data, int i);
 void			set_eating(t_data *data, int i);
 void			set_thinking(t_data *data, int i);
 void			set_dead(t_data *data, int i);
+
+// utils
+void			error_format(void);
+int				ft_atoi_safe(const char *str, int *res);
+int				check_data(char *av);
+
+// void	smart_usleep(t_data *data, long time);
+
+
+
 

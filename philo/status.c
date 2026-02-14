@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 16:29:48 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/14 20:52:41 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/14 22:36:07 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,14 @@
 
 void	set_dead(t_data *data, int id)
 {
+/* 	pthread_mutex_lock(data->status_mutex);
+	if (data->philos[id].status == IS_DEAD)
+	{
+		pthread_mutex_unlock(data->status_mutex);
+		return ;
+	}
+	pthread_mutex_unlock(data->status_mutex); */
+	
 	pthread_mutex_lock(data->status_mutex);
 	data->stop_sumulation = false;
 	data->philos[id].status = IS_DEAD;
@@ -26,6 +34,14 @@ void	set_dead(t_data *data, int id)
 
 void	set_thinking(t_data *data, int id)
 {
+/* 	pthread_mutex_lock(data->status_mutex);
+	if (data->philos[id].status == IS_DEAD)
+	{
+		pthread_mutex_unlock(data->status_mutex);
+		return ;
+	}
+	pthread_mutex_unlock(data->status_mutex); */
+
 	pthread_mutex_lock(data->status_mutex);
 	data->philos[id - 1].status = IS_THINKING;
 	pthread_mutex_unlock(data->status_mutex);
@@ -37,6 +53,14 @@ void	set_thinking(t_data *data, int id)
 
 void	set_eating(t_data *data, int id)
 {
+/* 	pthread_mutex_lock(data->status_mutex);
+	if (data->philos[id].status == IS_DEAD)
+	{
+		pthread_mutex_unlock(data->status_mutex);
+		return ;
+	}
+	pthread_mutex_unlock(data->status_mutex); */
+
 	pthread_mutex_lock(data->status_mutex);
 	data->philos[id].status = IS_EATING;
 	pthread_mutex_unlock(data->status_mutex);
@@ -49,6 +73,14 @@ void	set_eating(t_data *data, int id)
 
 void	set_sleeping(t_data *data, int id)
 {
+/* 	pthread_mutex_lock(data->status_mutex);
+	if (data->philos[id].status == IS_DEAD)
+	{
+		pthread_mutex_unlock(data->status_mutex);
+		return ;
+	}
+	pthread_mutex_unlock(data->status_mutex); */
+
 	pthread_mutex_lock(data->status_mutex);
 	data->philos[id].status = IS_SLEEPING;
 	pthread_mutex_unlock(data->status_mutex);
