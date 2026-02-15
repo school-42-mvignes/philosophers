@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 16:29:48 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/15 17:53:55 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/15 19:01:11 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ void	set_thinking(t_data *data, int i)
 	pthread_mutex_unlock(data->print_mutex);
 }
 
-void	set_fork(t_data *data, int id, bool i)
+void	set_fork(t_data *data, int id, bool i) // a la fin faudra changer, on doit ecrire juste " has taken a fork" 
 {
 	if (i)
 	{

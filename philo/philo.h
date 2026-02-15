@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 23:18:19 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/15 18:04:45 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/15 19:00:57 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ typedef enum e_status
 	IS_EATING,
 	IS_SLEEPING,
 	IS_DEAD,
-	IS_STOP
 }			t_status;
 
 typedef struct s_data	t_data;

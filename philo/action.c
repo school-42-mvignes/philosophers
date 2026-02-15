@@ -6,13 +6,13 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 05:35:00 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/15 18:02:44 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/15 19:12:17 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void	*philo_get_dead(void *arg)
+void	*philo_get_dead(void *arg) // 1
 {
 	t_data	*data;
 	int		i;
@@ -30,12 +30,12 @@ void	*philo_get_dead(void *arg)
 		}
 		pthread_mutex_unlock(data->set_time_mutex);
 		i = (i + 1) % data->nb_philo;
-		usleep(500);
+		// usleep(100);
 	}
 	return (NULL);
 }
 
-static void	philo_eat(t_data *data, t_philo *philo)
+static void	philo_eat(t_data *data, t_philo *philo) // 2
 {
 	bool	left_or_right;
 
@@ -54,7 +54,7 @@ static void	philo_eat(t_data *data, t_philo *philo)
 	pthread_mutex_unlock(philo->right);
 }
 
-static void	philo_eat2(t_data *data, t_philo *philo)
+static void	philo_eat2(t_data *data, t_philo *philo) // 3
 {
 	bool	left_or_right;
 
@@ -76,7 +76,7 @@ static void	philo_eat2(t_data *data, t_philo *philo)
 
 
 
-static int	manager_eating(t_data *data, t_philo *philo)
+static int	manager_eating(t_data *data, t_philo *philo) // 4
 {
 	if (data->nb_philo == 1)
 	{
@@ -105,25 +105,20 @@ static int	manager_eating(t_data *data, t_philo *philo)
 	return (0);
 }
 
-void	*thread_routine(void *philosopher)
+void	*thread_routine(void *philosopher) // 5
 {
 	t_philo	*philo;
 
 	philo = philosopher;
 	if (philo->data->nb_philo % 2 != 0 && philo->id == philo->data->nb_philo)
-		ft_usleep(philo->data, philo->data->time_to_die / 2);
+		ft_usleep(philo->data, philo->data->time_to_die / 4);
 	while (set_continue(philo->data)) // philo->data->stop_sumulation == true
 	{
-		if (is_dead(philo->data, philo->id) == 0)
-			if (manager_eating(philo->data, philo))
-				return (NULL);
-		if (is_dead(philo->data, philo->id) == 0)
-		{
-			set_sleeping(philo->data, philo->id - 1);
-			ft_usleep(philo->data, philo->data->time_to_sleep);
-		}
-		if (is_dead(philo->data, philo->id) == 0)
-			set_thinking(philo->data, philo->id - 1);
+		if (manager_eating(philo->data, philo))
+			return (NULL);
+		set_sleeping(philo->data, philo->id - 1);
+		ft_usleep(philo->data, philo->data->time_to_sleep);
+		set_thinking(philo->data, philo->id - 1);
 	}
 	return (NULL);
 }

@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:39:46 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/15 18:04:39 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/15 19:08:03 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ bool	set_continue(t_data *data)
 	return (result);
 }
 
-int	is_dead(t_data *data, int i)
+/* int	is_dead(t_data *data, int i)
 {
 	pthread_mutex_lock(data->status_dead_mutex);
 	if (data->philos[i].status == IS_DEAD)
@@ -66,4 +66,4 @@ int	is_dead(t_data *data, int i)
 	}
 	pthread_mutex_unlock(data->status_dead_mutex);
 	return (0);
-}
+} */

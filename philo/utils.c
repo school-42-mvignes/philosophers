@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 05:14:50 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/15 17:59:36 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/15 18:28:13 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,6 +99,6 @@ void	ft_usleep(t_data *data, long time_in_ms)
 	{
 		if (get_time() - start >= time_in_ms)
 			break ;
-	usleep(500);
+		usleep(500);
 	}
 }
