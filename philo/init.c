@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 05:38:27 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/14 23:32:24 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/15 16:52:44 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,32 +14,26 @@
 
 int	init_philo(t_data *data) // 1
 {
-	int	i;
-	int	ret;
+	int i;
+	int ret;
 
 	data->philos = malloc(sizeof(t_philo) * (data->nb_philo));
 	i = 0;
 	while (i < data->nb_philo)
 	{
-		// printf("\n\ni = %d\n", i); // sup
+		// if (data->nb_philo % 2 != 0 && data->philos[i].id == data->nb_philo)
+		// 	ft_usleep(data, data->time_to_eat / 8);
 		data->philos[i].id = i + 1;
 		data->philos[i].left = &data->forks[i % data->nb_philo];
 		data->philos[i].right = &data->forks[(i + 1) % (data->nb_philo)];
 		data->philos[i].status = IS_INIT;
 		data->philos[i].data = data;
 		data->philos[i].time_last_eat = get_time();
-		// printf("status = %d\n", data->philos->status);
-		// printf("fork left = %d, fork right = %d\n", i % data->nb_philo, (i + 1) % (data->nb_philo)); // sup
-		ret = pthread_create(&data->philos[i].thread, NULL, thread_routine, &data->philos[i]);
+
+		ret = pthread_create(&data->philos[i].thread, NULL, thread_routine,
+				&data->philos[i]);
 		if (ret)
-		{
-			printf("ERREUR CREATE PTHREAD\n"); // sup
 			return (1);
-		}
-		// printf("id philo = %u\n", &data->philos[i].thread); // sup
-		// usleep(5000);
-		// if (data->philos[i].id % 2 == 0)
-			// usleep(500);
 		i++;
 	}
 	return (0);
@@ -47,7 +41,7 @@ int	init_philo(t_data *data) // 1
 
 int	init_forks(t_data *data) // 2
 {
-	int	i;
+	int i;
 
 	data->print_mutex = malloc(sizeof(pthread_mutex_t));
 	if (!&data->print_mutex)
@@ -61,9 +55,9 @@ int	init_forks(t_data *data) // 2
 	data->set_time_mutex = malloc(sizeof(pthread_mutex_t));
 	if (!&data->set_time_mutex)
 		return (1);
-	data->check_round_mutex = malloc(sizeof(pthread_mutex_t));
+/* 	data->check_round_mutex = malloc(sizeof(pthread_mutex_t));
 	if (!&data->check_round_mutex)
-		return (1);
+		return (1); */
 	data->forks = malloc(sizeof(pthread_mutex_t) * (data->nb_philo));
 	i = 0;
 	while (i < data->nb_philo)
@@ -78,7 +72,7 @@ int	init_forks(t_data *data) // 2
 
 int	init_data(t_data *data, char *av[]) // 3
 {
-	int	ret;
+	int ret;
 
 	if (!av[1] || !av[2] || !av[3] || !av[4])
 		error_format();
@@ -93,13 +87,10 @@ int	init_data(t_data *data, char *av[]) // 3
 
 	data->stop_sumulation = true;
 	data->start_time = get_time();
-	// gerer mutex print et monitor ?
 	if (init_forks(data))
 		return (1);
 	if (init_philo(data))
 		return (1);
-
-	// cette partie n'est pas bien faite, fait mourir direct, a revoir
 	ret = pthread_create(&data->monitor, NULL, philo_get_dead, data);
 	if (ret)
 		return (1);

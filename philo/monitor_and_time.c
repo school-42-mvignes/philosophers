@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:39:46 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/14 23:13:48 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/15 18:04:39 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,11 @@ void	check_all_eat(t_data *data)
 		i++;
 	}
 	if (finished == data->nb_philo)
+	{
+		pthread_mutex_lock(data->status_mutex);
 		data->stop_sumulation = false;
+		pthread_mutex_unlock(data->status_mutex);
+	}
 }
 
 bool	set_continue(t_data *data)
