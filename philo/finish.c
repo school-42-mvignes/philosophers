@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 03:28:26 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/16 14:36:11 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/16 20:59:32 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,26 +27,10 @@ static void	delete_forks(t_data *data)
 
 static void	delete_mutex(t_data *data)
 {
-	if (data->print_mutex)
-	{
-		pthread_mutex_destroy(data->print_mutex);
-		free(data->print_mutex);
-	}
-	if (data->status_mutex)
-	{
-		pthread_mutex_destroy(data->status_mutex);
-		free(data->status_mutex);
-	}
-	if (data->status_dead_mutex)
-	{
-		pthread_mutex_destroy(data->status_dead_mutex);
-		free(data->status_dead_mutex);
-	}
-	if (data->set_time_mutex)
-	{
-		pthread_mutex_destroy(data->set_time_mutex);
-		free(data->set_time_mutex);
-	}
+	pthread_mutex_destroy(&data->print_mutex);
+	pthread_mutex_destroy(&data->status_mutex);
+	pthread_mutex_destroy(&data->status_dead_mutex);
+	pthread_mutex_destroy(&data->set_time_mutex);
 }
 
 static void	delete_philo(t_data *data)

@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:39:46 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/16 14:10:00 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/16 21:26:14 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,24 +24,26 @@ void	check_all_eat(t_data *data)
 {
 	int	i;
 	int	finished;
+	int	meals;
 
-	i = 0;
-	finished = 0;
 	if (data->nb_must_eat == -1)
 		return ;
+	i = 0;
+	finished = 0;
 	while (i < data->nb_philo)
 	{
-		pthread_mutex_lock(data->set_time_mutex);
-		if (data->philos[i].nb_meals >= data->nb_must_eat)
+		pthread_mutex_lock(&data->philos[i].meal_mutex);
+		meals = data->philos[i].nb_meals;
+		pthread_mutex_unlock(&data->philos[i].meal_mutex);
+		if (meals >= data->nb_must_eat)
 			finished++;
-		pthread_mutex_unlock(data->set_time_mutex);
 		i++;
 	}
 	if (finished == data->nb_philo)
 	{
-		pthread_mutex_lock(data->status_mutex);
-		data->stop_sumulation = false;
-		pthread_mutex_unlock(data->status_mutex);
+		pthread_mutex_lock(&data->status_mutex);
+		data->stop_sumulation = true;
+		pthread_mutex_unlock(&data->status_mutex);
 	}
 }
 
@@ -49,10 +51,9 @@ bool	set_continue(t_data *data)
 {
 	bool	result;
 
-	check_all_eat(data);
-	pthread_mutex_lock(data->status_mutex);
-	result = data->stop_sumulation;
-	pthread_mutex_unlock(data->status_mutex);
+	pthread_mutex_lock(&data->status_mutex);
+	result = !data->stop_sumulation;
+	pthread_mutex_unlock(&data->status_mutex);
 	return (result);
 }
 

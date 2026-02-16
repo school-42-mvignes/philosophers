@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 23:18:19 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/16 14:56:21 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/16 21:28:33 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ typedef struct s_philo
 	long			time_last_eat;
 	t_status		status;
 	t_data			*data;
-	pthread_mutex_t	*in_action;
+	pthread_mutex_t	meal_mutex;
 }					t_philo;
 
 typedef struct s_data
@@ -56,11 +56,11 @@ typedef struct s_data
 	int				nb_must_eat;
 	long			start_time;
 	pthread_t		monitor;
-	pthread_mutex_t	*status_mutex;
-	pthread_mutex_t	*status_dead_mutex;
-	pthread_mutex_t	*set_time_mutex;
+	pthread_mutex_t	status_mutex;
+	pthread_mutex_t	status_dead_mutex;
+	pthread_mutex_t	set_time_mutex;
 	pthread_mutex_t	*forks;
-	pthread_mutex_t	*print_mutex;
+	pthread_mutex_t	print_mutex;
 	t_philo			*philos;
 }					t_data;
 
@@ -80,11 +80,12 @@ void			close_all(t_data *data);
 
 /**********************monitor-and-time**********************/
 long			get_time(void);
+void			check_all_eat(t_data *data);
 bool			set_continue(t_data *data);
 int				is_dead(t_data *data, int i);
 
 /**********************status**********************/
-void			set_fork(t_data *data, int id, bool i);
+void			set_fork(t_data *data, int id);
 void			set_sleeping(t_data *data, int i);
 void			set_eating(t_data *data, int i);
 void			set_thinking(t_data *data, int i);
