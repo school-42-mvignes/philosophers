@@ -6,21 +6,22 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 23:18:19 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/15 19:00:57 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/16 11:54:45 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include <unistd.h>
-#include <stdlib.h>
-#include <string.h>
-#include <limits.h>
-#include <pthread.h>
-#include <stdbool.h>
-#include <sys/time.h>
+#ifndef PHILO_H
+# define PHILO_H
 
-// 	_Atomic	int		nb_meals; atomic = tout le monde peut la voir
-//enumeration
+# include <stdio.h>
+# include <unistd.h>
+# include <stdlib.h>
+# include <string.h>
+# include <limits.h>
+# include <pthread.h>
+# include <stdbool.h>
+# include <sys/time.h>
+
 typedef enum e_status
 {
 	IS_INIT,
@@ -34,32 +35,31 @@ typedef struct s_data	t_data;
 
 typedef struct s_philo
 {
-	int				id; // fait
-	pthread_t		thread; // fait
-	pthread_mutex_t *left; // fait
-	pthread_mutex_t *right; // fait
-	int				nb_meals; // fait
-	long			time_last_eat; // fait
-	t_status		status; // fait
-	t_data			*data; // fait
+	int				id;
+	pthread_t		thread;
+	pthread_mutex_t	*left;
+	pthread_mutex_t	*right;
+	int				nb_meals;
+	long			time_last_eat;
+	t_status		status;
+	t_data			*data;
 }					t_philo;
 
 typedef struct s_data
 {
-	bool			stop_sumulation; // fait
-	int				nb_philo; // fait
-	long			time_to_die; // fait
-	long			time_to_eat; // fait
-	long			time_to_sleep; // fait
-	int				nb_must_eat; // fait
-	long			start_time; // fait
-	pthread_t		monitor; // fait
-	pthread_mutex_t	*status_mutex; // fait
-	pthread_mutex_t	*status_dead_mutex; // fait
-	pthread_mutex_t	*set_time_mutex; // fait
-	// pthread_mutex_t	*check_round_mutex; // fait
-	pthread_mutex_t	*forks; // fait
-	pthread_mutex_t	*print_mutex; // fait
+	bool			stop_sumulation;
+	int				nb_philo;
+	long			time_to_die;
+	long			time_to_eat;
+	long			time_to_sleep;
+	int				nb_must_eat;
+	long			start_time;
+	pthread_t		monitor;
+	pthread_mutex_t	*status_mutex;
+	pthread_mutex_t	*status_dead_mutex;
+	pthread_mutex_t	*set_time_mutex;
+	pthread_mutex_t	*forks;
+	pthread_mutex_t	*print_mutex;
 	t_philo			*philos;
 }					t_data;
 
@@ -94,7 +94,4 @@ int				ft_atoi_safe(const char *str, int *res);
 int				check_data(char *av);
 void			ft_usleep(t_data *data, long time_in_ms);
 
-
-
-
-
+#endif

@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 03:28:26 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/15 15:10:51 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/16 10:32:13 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,11 +47,6 @@ static void	delete_mutex(t_data *data)
 		pthread_mutex_destroy(data->set_time_mutex);
 		free(data->set_time_mutex);
 	}
-/* 	if (data->check_round_mutex)
-	{
-		pthread_mutex_destroy(data->check_round_mutex);
-		free(data->check_round_mutex);
-	} */
 }
 
 static void	delete_philo(t_data *data)
@@ -81,4 +76,3 @@ void	close_all(t_data *data)
 	if (data->philos)
 		delete_philo(data);
 }
-

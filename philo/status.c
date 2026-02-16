@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 16:29:48 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/15 19:01:11 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/16 13:11:58 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,8 @@
 void	set_dead(t_data *data, int i)
 {
 	pthread_mutex_lock(data->print_mutex);
-	if (data->stop_sumulation == true)
-	{
-		data->stop_sumulation = false;
-		printf("%ld %d died\n", get_time() - data->start_time,
-			data->philos[i].id);
-	}
+	printf("%ld %d died\n", get_time() - data->start_time,
+		data->philos[i].id);
 	pthread_mutex_unlock(data->print_mutex);
 }
 
@@ -54,13 +50,13 @@ void	set_thinking(t_data *data, int i)
 	pthread_mutex_unlock(data->print_mutex);
 }
 
-void	set_fork(t_data *data, int id, bool i) // a la fin faudra changer, on doit ecrire juste " has taken a fork" 
+void	set_fork(t_data *data, int id, bool i)
 {
 	if (i)
 	{
 		pthread_mutex_lock(data->print_mutex);
 		if (set_continue(data))
-			printf("%ld %d fork left\n", get_time() - data->start_time,
+			printf("%ld %d has taken a fork\n", get_time() - data->start_time,
 				data->philos[id].id);
 		pthread_mutex_unlock(data->print_mutex);
 	}
@@ -68,8 +64,13 @@ void	set_fork(t_data *data, int id, bool i) // a la fin faudra changer, on doit 
 	{
 		pthread_mutex_lock(data->print_mutex);
 		if (set_continue(data))
-			printf("%ld %d fork right\n", get_time() - data->start_time,
+			printf("%ld %d has taken a fork\n", get_time() - data->start_time,
 				data->philos[id].id);
 		pthread_mutex_unlock(data->print_mutex);
 	}
 }
+
+/*
+fork left\n
+fork right\n
+*/

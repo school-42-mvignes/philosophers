@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 05:14:50 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/15 18:28:13 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/16 11:19:07 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,12 +93,19 @@ int	check_data(char *av)
 void	ft_usleep(t_data *data, long time_in_ms)
 {
 	long	start;
+	long	cal;
 
 	start = get_time();
 	while (set_continue(data))
 	{
+		cal = get_time() - start;
 		if (get_time() - start >= time_in_ms)
 			break ;
-		usleep(500);
+		if (cal - time_in_ms > 20)
+			usleep(2000);
+		else if (cal - time_in_ms > 10)
+			usleep(1000);
+		else
+			usleep(100);
 	}
 }

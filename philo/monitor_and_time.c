@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:39:46 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/15 19:08:03 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/16 11:56:31 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	check_all_eat(t_data *data)
 	int	finished;
 
 	if (data->nb_must_eat == -1)
-		return;
+		return ;
 	finished = 0;
 	i = 0;
 	while (i < data->nb_philo)
