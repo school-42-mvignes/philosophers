@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 05:35:00 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/16 14:36:03 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/16 15:02:23 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,11 +107,32 @@ static int	manager_eating(t_data *data, t_philo *philo)
 	return (0);
 }
 
+/* int	is_all_philo_in_the_room(t_data *data)
+{
+	int	i;
+	int	count;
+	
+	while (1)
+	{
+		i = 0;
+		count = 0;
+		while (data->philos[i].id <= data->nb_philo)
+		{
+			if (data->philos[i].status == IS_INIT)
+				count++;
+		}
+		if (count == data->nb_philo)
+			
+	}
+} */
+
 void	*thread_routine(void *philosopher)
 {
 	t_philo	*philo;
 
 	philo = philosopher;
+	// while (is_all_philo_in_the_room(philo->data));
+	// 	;
 	pthread_mutex_lock(philo->in_action);
 	if (philo->data->nb_philo % 2 != 0 && philo->id == philo->data->nb_philo)
 		ft_usleep(philo->data, philo->data->time_to_die / 4);

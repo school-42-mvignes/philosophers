@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 16:29:48 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/16 13:38:33 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/16 15:02:13 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,14 +22,14 @@ void	set_dead(t_data *data, int i)
 
 void	set_eating(t_data *data, int i)
 {
-	pthread_mutex_lock(data->status_mutex);
-	data->philos[i].status = IS_EATING;
-	data->philos[i].nb_meals++;
-	pthread_mutex_unlock(data->status_mutex);
 	pthread_mutex_lock(data->print_mutex);
 	if (set_continue(data))
 		printf("%ld %d is eating\n", get_time() - data->start_time, i + 1);
 	pthread_mutex_unlock(data->print_mutex);
+	pthread_mutex_lock(data->status_mutex);
+	data->philos[i].status = IS_EATING;
+	data->philos[i].nb_meals++;
+	pthread_mutex_unlock(data->status_mutex);
 }
 
 void	set_sleeping(t_data *data, int i)
