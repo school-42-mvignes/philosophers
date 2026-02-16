@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 05:35:00 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/16 11:56:09 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/16 14:36:03 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,6 +112,7 @@ void	*thread_routine(void *philosopher)
 	t_philo	*philo;
 
 	philo = philosopher;
+	pthread_mutex_lock(philo->in_action);
 	if (philo->data->nb_philo % 2 != 0 && philo->id == philo->data->nb_philo)
 		ft_usleep(philo->data, philo->data->time_to_die / 4);
 	while (set_continue(philo->data))
@@ -124,5 +125,8 @@ void	*thread_routine(void *philosopher)
 		if (philo->data->nb_philo % 2 != 0)
 			ft_usleep(philo->data, philo->data->time_to_die / 4);
 	}
+	pthread_mutex_unlock(philo->in_action);
+	pthread_mutex_destroy(philo->in_action);
+	free(philo->in_action);
 	return (NULL);
 }

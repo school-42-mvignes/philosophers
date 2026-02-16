@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 05:38:27 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/16 11:57:59 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/16 14:39:49 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,12 @@ int	init_philo(t_data *data)
 		data->philos[i].right = &data->forks[(i + 1) % (data->nb_philo)];
 		data->philos[i].status = IS_INIT;
 		data->philos[i].data = data;
+		data->philos[i].nb_meals = 0;
 		data->philos[i].time_last_eat = get_time();
+		data->philos[i].in_action = malloc(sizeof(pthread_mutex_t));
+		pthread_mutex_init(data->philos[i].in_action, NULL);
+		if (!&data->philos[i].in_action)
+			return (1);
 		ret = pthread_create(&data->philos[i].thread, NULL, thread_routine,
 				&data->philos[i]);
 		if (ret)
@@ -36,22 +41,31 @@ int	init_philo(t_data *data)
 	return (0);
 }
 
+int	init_mutex(t_data *data)
+{
+	data->print_mutex = malloc(sizeof(pthread_mutex_t));
+	pthread_mutex_init(data->print_mutex, NULL);
+	if (!&data->print_mutex)
+		return (1);
+	data->status_mutex = malloc(sizeof(pthread_mutex_t));
+	pthread_mutex_init(data->status_mutex, NULL);
+	if (!&data->status_mutex)
+		return (1);
+	data->status_dead_mutex = malloc(sizeof(pthread_mutex_t));
+	pthread_mutex_init(data->status_dead_mutex, NULL);
+	if (!&data->status_dead_mutex)
+		return (1);
+	data->set_time_mutex = malloc(sizeof(pthread_mutex_t));
+	pthread_mutex_init(data->set_time_mutex, NULL);
+	if (!&data->set_time_mutex)
+		return (1);
+	return (0);
+}
+
 int	init_forks(t_data *data)
 {
 	int	i;
 
-	data->print_mutex = malloc(sizeof(pthread_mutex_t));
-	if (!&data->print_mutex)
-		return (1);
-	data->status_mutex = malloc(sizeof(pthread_mutex_t));
-	if (!&data->status_mutex)
-		return (1);
-	data->status_dead_mutex = malloc(sizeof(pthread_mutex_t));
-	if (!&data->status_dead_mutex)
-		return (1);
-	data->set_time_mutex = malloc(sizeof(pthread_mutex_t));
-	if (!&data->set_time_mutex)
-		return (1);
 	data->forks = malloc(sizeof(pthread_mutex_t) * (data->nb_philo));
 	i = 0;
 	while (i < data->nb_philo)
@@ -79,9 +93,11 @@ int	init_data(t_data *data, char *av[])
 	else
 		data->nb_must_eat = -1;
 	data->stop_sumulation = true;
-	data->start_time = get_time();
 	if (init_forks(data))
 		return (1);
+	if (init_mutex(data))
+		return (1);
+	data->start_time = get_time();
 	if (init_philo(data))
 		return (1);
 	ret = pthread_create(&data->monitor, NULL, philo_get_dead, data);

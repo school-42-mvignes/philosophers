@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 23:18:19 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/16 11:54:45 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/16 14:39:04 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ typedef enum e_status
 	IS_EATING,
 	IS_SLEEPING,
 	IS_DEAD,
+	IS_STOP
 }			t_status;
 
 typedef struct s_data	t_data;
@@ -43,6 +44,7 @@ typedef struct s_philo
 	long			time_last_eat;
 	t_status		status;
 	t_data			*data;
+	pthread_mutex_t	*in_action;
 }					t_philo;
 
 typedef struct s_data
@@ -63,32 +65,33 @@ typedef struct s_data
 	t_philo			*philos;
 }					t_data;
 
-// main/init
+/**********************main-init**********************/
 int				main(int ac, char *av[]);
 int				init_data(t_data *data, char *av[]);
 int				init_forks(t_data *data);
+int				init_mutex(t_data *data);
 int				init_philo(t_data *data);
 
-// action
+/**********************action**********************/
 void			*thread_routine(void *philosopher);
 void			*philo_get_dead(void *arg);
 
-// finish
+/**********************finish**********************/
 void			close_all(t_data *data);
 
-// monitor and time
+/**********************monitor-and-time**********************/
 long			get_time(void);
 bool			set_continue(t_data *data);
 int				is_dead(t_data *data, int i);
 
-// status
+/**********************status**********************/
 void			set_fork(t_data *data, int id, bool i);
 void			set_sleeping(t_data *data, int i);
 void			set_eating(t_data *data, int i);
 void			set_thinking(t_data *data, int i);
 void			set_dead(t_data *data, int i);
 
-// utils
+/**********************utils**********************/
 void			error_format(void);
 int				ft_atoi_safe(const char *str, int *res);
 int				check_data(char *av);
