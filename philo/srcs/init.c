@@ -6,11 +6,11 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 05:38:27 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/16 21:39:11 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/18 22:15:46 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "philo.h"
+#include "../includes/philo.h"
 
 int	init_philo(t_data *data)
 {
@@ -27,6 +27,7 @@ int	init_philo(t_data *data)
 		data->philos[i].right = &data->forks[(i + 1) % data->nb_philo];
 		data->philos[i].status = IS_INIT;
 		data->philos[i].data = data;
+		data->philos[i].start_time = get_time();
 		data->philos[i].nb_meals = 0;
 		if (pthread_mutex_init(&data->philos[i].meal_mutex, NULL) != 0)
 			return (1);
@@ -44,6 +45,8 @@ int	init_mutex(t_data *data)
 	if (pthread_mutex_init(&data->status_dead_mutex, NULL) != 0)
 		return (1);
 	if (pthread_mutex_init(&data->set_time_mutex, NULL) != 0)
+		return (1);
+	if (pthread_mutex_init(&data->start_mutex, NULL) != 0)
 		return (1);
 	return (0);
 }

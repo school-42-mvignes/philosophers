@@ -6,11 +6,11 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 05:14:50 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/16 20:59:12 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/18 22:15:58 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "philo.h"
+#include "../includes/philo.h"
 
 static int	parse_number(const char *str, int i, int sign, int *res)
 {
@@ -93,21 +93,18 @@ int	check_data(char *av)
 void	ft_usleep(t_data *data, long time_in_ms)
 {
 	long	start_time;
-	long	time_passed;
-	long	time_left;
 
 	start_time = get_time();
 	while (set_continue(data))
 	{
-		time_passed = get_time() - start_time;
-		if (time_passed >= time_in_ms)
+		if (get_time() - start_time >= time_in_ms)
 			break ;
-		time_left = time_in_ms - time_passed;
-		if (time_left > 10)
-			usleep(5000);
-		else if (time_left > 1)
-			usleep(500);
-		else
+		if (get_time() - start_time < time_in_ms - 20)
+			usleep(1000);
+		else if (get_time() - start_time < time_in_ms - 1)
 			usleep(100);
+		else
+			while (get_time() - start_time < time_in_ms)
+				;
 	}
 }
