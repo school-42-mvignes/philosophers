@@ -34,12 +34,12 @@ philo/
 │   ├── monitor_and_time.c
 │   └── utils.c
 ├── .objects/            # .o files
-│   ├── action.c
-│   ├── finish.c
-│   ├── init.c
-│   ├── main.c
-│   ├── monitor_and_time.c
-│   └── utils.c
+│   ├── action.o
+│   ├── finish.o
+│   ├── init.o
+│   ├── main.o
+│   ├── monitor_and_time.o
+│   └── utils.o
 ├── .last_colors          # Stores the last color used for compilation
 └── .gitignore            # Used to avoid pushing these files to git
 ```
@@ -164,12 +164,12 @@ philo/
 │   ├── monitor_and_time.c
 │   └── utils.c
 ├── .objects/            # Fichier .o
-│   ├── action.c
-│   ├── finish.c
-│   ├── init.c
-│   ├── main.c
-│   ├── monitor_and_time.c
-│   └── utils.c
+│   ├── action.o
+│   ├── finish.o
+│   ├── init.o
+│   ├── main.o
+│   ├── monitor_and_time.o
+│   └── utils.o
 ├── .last_colors          # Stock la derniere couleur utiliser pour la compilation
 └── .gitignore            # Sert a eviter de push ces fichier sur le git
 ```

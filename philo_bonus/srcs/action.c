@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 05:35:00 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/18 22:15:35 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/19 01:30:15 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,11 +92,6 @@ static void	curly_routine(t_data *data, t_philo *philo)
 	if (think_time > 0)
 		ft_usleep(data, think_time);
 }
-
-	// if (data->nb_philo % 2 == 0 && think_time == 0)
-	// 	usleep(100);
-		// if (data->nb_philo % 2 != 0)
-		// 	ft_usleep(data, (data->time_to_eat * 2 - data->time_to_sleep));
 
 void	*thread_routine(void *arg)
 {
