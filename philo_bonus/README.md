@@ -1,5 +1,5 @@
+*This project has been created as part of the 42 curriculum by mvignes.*
 
-This project has been created as part of the 42 curriculum by mvignes.
 # Philosopher
 ## objective
 
@@ -30,15 +30,15 @@ philo/
 │   ├── action.c
 │   ├── finish.c
 │   ├── init.c
-│   ├── main.c
-│   ├── monitor_and_time.c
+│   ├── processus.c
+│   ├── main_and_monitor.c
 │   └── utils.c
 ├── .objects/            # .o files
 │   ├── action.o
 │   ├── finish.o
 │   ├── init.o
-│   ├── main.o
-│   ├── monitor_and_time.o
+│   ├── processus.o
+│   ├── main_and_monitor.o
 │   └── utils.o
 ├── .last_colors          # Stores the last color used for compilation
 └── .gitignore            # Used to avoid pushing these files to git
@@ -164,16 +164,16 @@ philo/
 │   ├── action.c
 │   ├── finish.c
 │   ├── init.c
-│   ├── main.c
-│   ├── monitor_and_time.c
+│   ├── processus.c
+│   ├── main_and_monitor.c
 │   └── utils.c
 ├── .objects/            # Fichier .o
-│   ├── action.c
-│   ├── finish.c
-│   ├── init.c
-│   ├── main.c
-│   ├── monitor_and_time.c
-│   └── utils.c
+│   ├── action.o
+│   ├── finish.o
+│   ├── init.o
+│   ├── processus.o
+│   ├── main_and_monitor.o
+│   └── utils.o
 ├── .last_colors          # Stock la derniere couleur utiliser pour la compilation
 └── .gitignore            # Sert a eviter de push ces fichier sur le git
 ```
@@ -247,13 +247,10 @@ make re      # Recompile tout
 ##### Interblocage : https://fr.wikipedia.org/wiki/Interblocage
 ##### Moniteur : https://fr.wikipedia.org/wiki/Moniteur_(programmation)
 ##### Helgrind (faux positif) : https://valgrind.org/docs/manual/hg-manual.html
-### L'intelligence artificielle (Gemini) a été utilisée pour les tâches suivantes : Compréhension du sujet et aide à la traduction en anglais du README.
+### L'intelligence artificielle (Gemini) a été utilisée pour les tâches suivantes : Compréhension du sujet et aide à la traduction en anglais du README. (+ comprendre que j'avais un faux positif)
 
     Vérification de la conformité du README vis-à-vis des exigences du sujet 42.
 
     Assistance à la structuration du plan de documentation.
 
     Traduction technique du contenu (à venir pour la version finale).
-
-valgrind --tool=drd --show-stack-usage=yes ./philo_bonus 5 800 200 200 10
-valgrind --tool=helgrind ./philo_bonus 5 800 200 200 10
