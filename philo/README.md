@@ -235,10 +235,11 @@ make re      # Recompile tout
 
 ## Resources
 
+
 ##### Dîner des philosophes(Wikipédia) : https://fr.wikipedia.org/wiki/D%C3%AEner_des_philosophes
 ##### Dîner des philosophes : https://www.assomasi.org/SE/Cours/D%C3%AEner-des-philosophes_Wikip%C3%A9dia.pdf
 ##### Threads et Mutex (Documentation POSIX) : https://www.cs.cmu.edu/afs/cs/academic/class/15492-f07/www/pthreads.html
-### L'intelligence artificielle (Gemini) a été utilisée pour les tâches suivantes :
+### L'intelligence artificielle (Gemini) a été utilisée pour les tâches suivantes : Compréhension du sujet et aide à la traduction en anglais du README.
 
     Vérification de la conformité du README vis-à-vis des exigences du sujet 42.
 

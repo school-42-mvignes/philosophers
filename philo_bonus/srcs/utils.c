@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 05:14:50 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/18 22:15:58 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/02/26 20:34:54 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,12 +58,6 @@ int	ft_atoi_safe(const char *str, int *res)
 	return (parse_number(str, i, sign, res));
 }
 
-void	error_format(void)
-{
-	write(2, "Error : There is a problem with the arguments given\n", 52);
-	exit(1);
-}
-
 int	check_data(char *av)
 {
 	int	i;
@@ -72,20 +66,21 @@ int	check_data(char *av)
 	i = 0;
 	while (av[i])
 	{
-		if ((av[i] < '0' || av[i] > '9') && av[i] != '+' && av[i] != '-'
-			&& av[i] != 32 && (av[i] < 9 || av[i] > 13))
-			error_format();
+		if ((av[i] < '0' || av[i] > '9') && av[i] != '+' && av[i] != 32
+			&& (av[i] < 9 || av[i] > 13))
+			write(2, "Error : There is a problem with the arguments given\n",
+				52);
 		i++;
 	}
 	if (ft_atoi_safe(av, &res) == -1)
 	{
 		write(2, "Error : overflow ou format invalide\n", 36);
-		error_format();
+		write(2, "Error : There is a problem with the arguments given\n", 52);
 	}
-	if (res < 0)
+	if (res <= 0)
 	{
-		write(2, "Error : negative value not allowed for this program\n", 52);
-		error_format();
+		write(2, "Error : value must be strictly positive\n", 40);
+		write(2, "Error : There is a problem with the arguments given\n", 52);
 	}
 	return (res);
 }
@@ -94,8 +89,9 @@ void	ft_usleep(t_data *data, long time_in_ms)
 {
 	long	start_time;
 
+	(void)data;
 	start_time = get_time();
-	while (set_continue(data))
+	while (1)
 	{
 		if (get_time() - start_time >= time_in_ms)
 			break ;
@@ -107,4 +103,23 @@ void	ft_usleep(t_data *data, long time_in_ms)
 			while (get_time() - start_time < time_in_ms)
 				;
 	}
+}
+
+void	*ft_memcpy(void *dest, const void *src, size_t n)
+{
+	size_t				i;
+	unsigned char		*tmp_dest;
+	unsigned const char	*tmp_src;
+
+	tmp_dest = (unsigned char *)dest;
+	tmp_src = (unsigned char *)src;
+	i = 0;
+	if (!dest && !src)
+		return (0);
+	while (i < n)
+	{
+		tmp_dest[i] = tmp_src[i];
+		i++;
+	}
+	return (dest);
 }

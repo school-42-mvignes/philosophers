@@ -5,3 +5,6 @@ philo
 out
 out.txt
 note.txt
+test.c
+philo_bonus
+.faux_positif.txt

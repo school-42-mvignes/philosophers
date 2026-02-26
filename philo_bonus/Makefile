@@ -6,7 +6,7 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/03 23:18:17 by mvignes           #+#    #+#              #
-#    Updated: 2026/02/18 23:20:23 by mvignes          ###   ########.fr        #
+#    Updated: 2026/02/26 20:29:08 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,7 +21,7 @@
 
 NAME		= philo_bonus
 CC			= gcc
-CFLAGS		= -Wall -Wextra -Werror
+CFLAGS		= -Wall -Wextra -Werror -g
 RM			= rm -f
 
 MAKEFLAGS	+= --no-print-directory
@@ -38,12 +38,12 @@ RESET		= \033[0m
 SRCS_DIR	= .
 OBJS_DIR	= .objects
 
-SRCS 		= srcs/main.c\
+SRCS 		= srcs/processus.c\
 			srcs/utils.c\
 			srcs/init.c\
 			srcs/finish.c\
 			srcs/action.c\
-			srcs/monitor_and_time.c\
+			srcs/main_and_monitor.c\
 
 
 OBJS 		= $(patsubst %.c,$(OBJS_DIR)/%.o,$(SRCS))
@@ -187,12 +187,12 @@ endef
 name_ascii:
 	@printf "\n"
 	@printf "$(call get_random_color)$(GRAS)"
-	@printf "   ___ _     _ _                       _               \n"
-	@printf "  / _ \ |__ (_) | ___  ___  ___  _ __ | |__   ___ _ __ \n"
-	@printf " / /_)/ '_ \| | |/ _ \/ __|/ _ \| '_ \| '_ \ / _ \ '__|\n"
-	@printf "/ ___/| | | | | | (_) \__ \ (_) | |_) | | | |  __/ |   \n"
-	@printf "\/    |_| |_|_|_|\___/|___/\___/| .__/|_| |_|\___|_|   \n"
-	@printf "                                |_|                    \n"
+	@printf "   ___ _     _ _                       _                   ___                       \n"
+	@printf "  / _ \ |__ (_) | ___  ___  ___  _ __ | |__   ___ _ __    / __\ ___  _ __  _   _ ___ \n"
+	@printf " / /_)/ '_ \| | |/ _ \/ __|/ _ \| '_ \| '_ \ / _ \ '__|  /__\/// _ \| '_ \| | | / __|\n"
+	@printf "/ ___/| | | | | | (_) \__ \ (_) | |_) | | | |  __/ |    / \/  \ (_) | | | | |_| \__ \ \n"
+	@printf "\/    |_| |_|_|_|\___/|___/\___/| .__/|_| |_|\___|_|    \_____/\___/|_| |_|\__,_|___/\n"
+	@printf "                                |_|                                                  \n"
 	@printf "$(RESET)\n"
 
 user42:

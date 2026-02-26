@@ -106,10 +106,14 @@ make re      # Recompile tout
 
 ## Resources
 
-##### Dining Philosophers (Wikipedia) : https://fr.wikipedia.org/wiki/D%C3%AEner_des_philosophes
-##### Dining Philosophers (PDF): https://www.assomasi.org/SE/Cours/D%C3%AEner-des-philosophes_Wikip%C3%A9dia.pdf
-##### Threads and Mutex (POSIX Documentation): https://www.cs.cmu.edu/afs/cs/academic/class/15492-f07/www/pthreads.html
-### Artificial Intelligence (Gemini) was used for the following tasks:
+##### Dîner des philosophes(Wikipédia) : https://fr.wikipedia.org/wiki/D%C3%AEner_des_philosophes
+##### Dîner des philosophes : https://www.assomasi.org/SE/Cours/D%C3%AEner-des-philosophes_Wikip%C3%A9dia.pdf
+##### Threads et Mutex (Documentation POSIX) : https://www.cs.cmu.edu/afs/cs/academic/class/15492-f07/www/pthreads.html
+##### Semaphore : https://fr.wikipedia.org/wiki/S%C3%A9maphore_(informatique)
+##### Semaphore en C : https://sites.uclouvain.be/SyllabusC/notes/Theorie/Threads/coordination.html et https://sites.uclouvain.be/SystInfo/manpages/man7/sem_overview.7.html
+##### Interblocage : https://fr.wikipedia.org/wiki/Interblocage
+##### Moniteur : https://fr.wikipedia.org/wiki/Moniteur_(programmation)
+### Artificial intelligence (Gemini) was used for the following tasks : Understanding of the subject and help with the translation into English of the README.
 
     Checking the README compliance with 42 project requirements.
 
@@ -238,10 +242,18 @@ make re      # Recompile tout
 ##### Dîner des philosophes(Wikipédia) : https://fr.wikipedia.org/wiki/D%C3%AEner_des_philosophes
 ##### Dîner des philosophes : https://www.assomasi.org/SE/Cours/D%C3%AEner-des-philosophes_Wikip%C3%A9dia.pdf
 ##### Threads et Mutex (Documentation POSIX) : https://www.cs.cmu.edu/afs/cs/academic/class/15492-f07/www/pthreads.html
-### L'intelligence artificielle (Gemini) a été utilisée pour les tâches suivantes :
+##### Semaphore : https://fr.wikipedia.org/wiki/S%C3%A9maphore_(informatique)
+##### Semaphore en C : https://sites.uclouvain.be/SyllabusC/notes/Theorie/Threads/coordination.html et https://sites.uclouvain.be/SystInfo/manpages/man7/sem_overview.7.html
+##### Interblocage : https://fr.wikipedia.org/wiki/Interblocage
+##### Moniteur : https://fr.wikipedia.org/wiki/Moniteur_(programmation)
+##### Helgrind (faux positif) : https://valgrind.org/docs/manual/hg-manual.html
+### L'intelligence artificielle (Gemini) a été utilisée pour les tâches suivantes : Compréhension du sujet et aide à la traduction en anglais du README.
 
     Vérification de la conformité du README vis-à-vis des exigences du sujet 42.
 
     Assistance à la structuration du plan de documentation.
 
     Traduction technique du contenu (à venir pour la version finale).
+
+valgrind --tool=drd --show-stack-usage=yes ./philo_bonus 5 800 200 200 10
+valgrind --tool=helgrind ./philo_bonus 5 800 200 200 10
