@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 23:18:14 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/18 22:15:52 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/03/02 21:20:33 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,11 +94,21 @@ int	main(int ac, char *av[])
 
 	memset(&data, 0, (sizeof(t_data)));
 	if (ac < 5 || ac > 6)
+	{
 		write(2, "Error : There are not the right number of arguments\n", 52);
+		return (1);
+	}
 	if (init_data(&data, av))
-		printf("ERREUR DANS INIT DATA\n");
-	if (all_thread_simulation(&data))
-		printf("PROUBLEME SIMULATION\n");
+	{
+		write(2, "Error : initialization failed\n", 30);
+		return (1);
+	}
+	if (start_processes(&data))
+	{
+		write(2, "Error : fork failed\n", 20);
+		close_all(&data);
+		return (1);
+	}
 	close_all(&data);
 	return (0);
 }

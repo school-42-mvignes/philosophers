@@ -6,11 +6,11 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 03:28:26 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/26 11:07:24 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/03/02 21:18:55 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/philo.h"
+#include "../includes/philo_bonus.h"
 
 void	ft_itoa_sem(char *dest, int n)
 {
@@ -79,4 +79,23 @@ void	close_all(t_data *data, int nb_created)
 	}
 	if (data->philos)
 		free(data->philos);
+}
+
+void	*ft_memcpy(void *dest, const void *src, size_t n)
+{
+	size_t				i;
+	unsigned char		*tmp_dest;
+	unsigned const char	*tmp_src;
+
+	tmp_dest = (unsigned char *)dest;
+	tmp_src = (unsigned char *)src;
+	i = 0;
+	if (!dest && !src)
+		return (0);
+	while (i < n)
+	{
+		tmp_dest[i] = tmp_src[i];
+		i++;
+	}
+	return (dest);
 }

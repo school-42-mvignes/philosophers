@@ -6,11 +6,11 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:39:46 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/26 20:31:50 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/03/02 21:17:06 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/philo.h"
+#include "../includes/philo_bonus.h"
 
 long	get_time(void)
 {
