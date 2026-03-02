@@ -6,11 +6,11 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 23:18:14 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/26 20:29:59 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/03/02 23:23:00 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/philo.h"
+#include "../includes/philo_bonus.h"
 
 static void	*meal_watcher(void *arg)
 {
