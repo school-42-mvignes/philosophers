@@ -6,11 +6,11 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 05:35:00 by mvignes           #+#    #+#             */
-/*   Updated: 2026/02/26 13:08:56 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/03/03 10:59:29 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/philo.h"
+#include "../includes/philo_bonus.h"
 
 void	print_status(t_data *data, t_philo *philo, int status)
 {
@@ -87,7 +87,7 @@ void	philo_process(t_philo *philo)
 	t_data	*data;
 
 	data = philo->data;
-	philo->time_last_eat = data->start_time;
+	philo->time_last_eat = get_time();
 	if (data->nb_philo == 1)
 	{
 		sem_wait(data->forks);
