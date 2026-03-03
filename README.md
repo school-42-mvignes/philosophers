@@ -108,10 +108,10 @@ cd philo_bonus && make
 ./philo 5 610 200 200 10
 ```
 ```bash
-./philo 199 610 200 200 10
+./philo 199 800 200 200 10
 ```
 ```bash
-./philo 200 410 200 200 10 > out && cat out | grep "is eating" | wc -l
+./philo 200 600 200 200 10 > out && cat out | grep "is eating" | wc -l
 ```
 ```bash
 ./philo 5 610 200 200 7 > out && cat out | grep "is eating" | wc -l
