@@ -103,9 +103,9 @@ int	main(int ac, char *av[])
 		write(2, "Error : initialization failed\n", 30);
 		return (1);
 	}
-	if (start_processes(&data))
+	if (all_thread_simulation(&data))
 	{
-		write(2, "Error : fork failed\n", 20);
+		write(2, "Error : thread creation failed\n", 31);
 		close_all(&data);
 		return (1);
 	}
